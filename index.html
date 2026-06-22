@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G.S.T Calculator Pro - Calculate GST Instantly</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-calculator"></i>
+                <span>GST Calculator Pro</span>
+            </div>
+            <div class="nav-right">
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Header Section -->
+        <header class="header-section">
+            <div class="header-content">
+                <h1 class="main-title">
+                    <i class="fas fa-chart-pie"></i>
+                    G.S.T Calculator Pro
+                </h1>
+                <p class="subtitle">Calculate G.S.T instantly with accuracy</p>
+                <p class="date-time">
+                    <i class="fas fa-clock"></i>
+                    <span id="dateTime"></span>
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Calculator Section -->
+        <section class="calculator-wrapper">
+            <!-- Mode Selection -->
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="add">
+                    <i class="fas fa-plus"></i>
+                    Add G.S.T
+                </button>
+                <button class="mode-btn" data-mode="remove">
+                    <i class="fas fa-minus"></i>
+                    Remove G.S.T
+                </button>
+            </div>
+
+            <!-- Calculator Card -->
+            <div class="calculator-card">
+                <!-- Input Section -->
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="amount">Enter Amount</label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">₹</span>
+                            <input 
+                                type="number" 
+                                id="amount" 
+                                placeholder="Enter amount" 
+                                min="0" 
+                                step="0.01"
+                            >
+                        </div>
+                        <span class="error-message" id="amountError"></span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="gstRate">Select G.S.T Rate</label>
+                        <div class="select-wrapper">
+                            <select id="gstRate">
+                                <option value="">-- Choose G.S.T Rate --</option>
+                                <option value="3">3% - Essential Goods</option>
+                                <option value="5">5% - Common Items</option>
+                                <option value="12">12% - Standard Items</option>
+                                <option value="18">18% - Premium Items</option>
+                                <option value="28">28% - Luxury Items</option>
+                            </select>
+                            <span class="select-icon"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <span class="error-message" id="rateError"></span>
+                    </div>
+                </div>
+
+                <!-- Button Section -->
+                <div class="button-section">
+                    <button class="btn btn-primary" id="calculateBtn">
+                        <i class="fas fa-calculator"></i>
+                        Calculate G.S.T
+                    </button>
+                    <button class="btn btn-secondary" id="resetBtn">
+                        <i class="fas fa-redo"></i>
+                        Reset
+                    </button>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-section" id="resultsSection" style="display: none;">
+                    <h3 class="results-title">
+                        <i class="fas fa-check-circle"></i>
+                        Results
+                    </h3>
+                    
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <div class="result-label">Original Amount</div>
+                            <div class="result-value">₹<span id="originalAmount">0.00</span></div>
+                        </div>
+                        <div class="result-card">
+                            <div class="result-label">G.S.T Amount</div>
+                            <div class="result-value gst-highlight">₹<span id="gstAmount">0.00</span></div>
+                        </div>
+                        <div class="result-card">
+                            <div class="result-label">Final Amount</div>
+                            <div class="result-value final-amount">₹<span id="finalAmount">0.00</span></div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-copy" id="copyResultBtn">
+                        <i class="fas fa-copy"></i>
+                        Copy Result
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- GST Rate Comparison Table -->
+        <section class="comparison-section">
+            <h2>
+                <i class="fas fa-table"></i>
+                G.S.T Rate Comparison Table
+            </h2>
+            <div class="table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>G.S.T Rate</th>
+                            <th>Category</th>
+                            <th>Example Items</th>
+                            <th>Tax on ₹1000</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="rate-badge rate-3">3%</span></td>
+                            <td>Essential Goods</td>
+                            <td>Food items, Medicine, Books</td>
+                            <td>₹30</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rate-badge rate-5">5%</span></td>
+                            <td>Common Items</td>
+                            <td>Textiles, Clothing, Footwear</td>
+                            <td>₹50</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rate-badge rate-12">12%</span></td>
+                            <td>Standard Items</td>
+                            <td>Furniture, Electronics, Cosmetics</td>
+                            <td>₹120</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rate-badge rate-18">18%</span></td>
+                            <td>Premium Items</td>
+                            <td>Premium Cosmetics, Appliances</td>
+                            <td>₹180</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rate-badge rate-28">28%</span></td>
+                            <td>Luxury Items</td>
+                            <td>High-end Electronics, Vehicles</td>
+                            <td>₹280</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Calculation History -->
+        <section class="history-section">
+            <h2>
+                <i class="fas fa-history"></i>
+                Recent Calculations (Last 5)
+            </h2>
+            <div class="history-container" id="historyContainer">
+                <p class="no-history">No calculations yet. Start calculating!</p>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <h2>
+                <i class="fas fa-question-circle"></i>
+                Frequently Asked Questions
+            </h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What is G.S.T?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Goods and Services Tax (G.S.T) is an indirect tax in India that replaced multiple taxes like VAT, excise, and service tax. It is applicable on the supply of goods and services.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What is the difference between Add and Remove G.S.T?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p><strong>Add G.S.T:</strong> Calculates the tax amount to add to the original price (used when you have the base price).<br><strong>Remove G.S.T:</strong> Extracts the tax amount from the total price (used when you have the inclusive price).</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What are the different G.S.T rates in India?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>India has 5 different G.S.T slabs: 3% (essential goods), 5% (common items), 12% (standard items), 18% (premium items), and 28% (luxury items).</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is G.S.T applicable on all goods and services?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>No, some items like agricultural products, alcohol for human consumption, and electricity are either exempted or taxed differently under special provisions.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How is the G.S.T rate determined?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The G.S.T rate is determined by the GST Council based on the essential nature of the product or service. Essential items have lower rates while luxury items have higher rates.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I use this calculator for business purposes?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, this calculator is perfect for quick calculations during shopping, billing, and business operations. However, for official business records, consult with a tax professional.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Digital Heroes Button -->
+        <section class="digital-heroes-section">
+            <button class="btn btn-heroes" onclick="openDigitalHeroes()">
+                <i class="fas fa-rocket"></i>
+                Built for Digital Heroes
+            </button>
+        </section>
+
+        <!-- Developer Section -->
+        <section class="developer-section">
+            <div class="developer-card">
+                <div class="developer-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div class="developer-info">
+                    <h3>Krishna Sharma</h3>
+                    <p class="role">Software Development</p>
+                    <p class="about">
+                        I am passionate about software development, AI technologies, and creating user-friendly web applications. This G.S.T Calculator was built to provide quick and accurate GST calculations for everyone.
+                    </p>
+                    <div class="developer-links">
+                        <!-- Email Link -->
+                        <button class="dev-link" id="emailLink" title="Send Email" onclick="openEmail()">
+                            <i class="fas fa-envelope"></i>
+                        </button>
+                        
+                        <!-- LinkedIn Link -->
+                        <button class="dev-link" id="linkedinLink" title="Visit LinkedIn" onclick="openLinkedIn()">
+                            <i class="fas fa-linkedin"></i>
+                        </button>
+                        
+                        <!-- GitHub Link -->
+                        <button class="dev-link" id="githubLink" title="Visit GitHub" onclick="openGitHub()">
+                            <i class="fas fa-github"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Krishna Sharma | G.S.T Calculator Pro</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
